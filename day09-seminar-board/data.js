@@ -1,6 +1,6 @@
 // collect.py 가 data.json 과 함께 자동 생성합니다. 직접 고치지 마세요.
 window.__SEMINAR_DATA__ = {
- "generated_at": "2026-12-04T05:48:55+09:00",
+ "generated_at": "2026-12-04T19:28:58+09:00",
  "source_note": "각 학원 공식 홈페이지의 설명회·공지 게시판에서 제목/일정/링크만 수집합니다. 자세한 내용은 원문 링크에서 확인하세요.",
  "academies": [
   {
@@ -8,8 +8,8 @@ window.__SEMINAR_DATA__ = {
    "name": "대찬학원",
    "color": "#c2410c",
    "site": "https://www.daechanedu.com/",
-   "checked_at": "2026-12-04T05:48:55+09:00",
-   "last_success_at": "2026-12-04T05:48:55+09:00",
+   "checked_at": "2026-12-04T19:28:58+09:00",
+   "last_success_at": "2026-12-04T19:28:58+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "empty",
    "count": 0,
@@ -20,8 +20,8 @@ window.__SEMINAR_DATA__ = {
    "name": "세정학원",
    "color": "#0e7490",
    "site": "https://sejungedu.com/",
-   "checked_at": "2026-12-04T05:48:55+09:00",
-   "last_success_at": "2026-12-04T05:48:55+09:00",
+   "checked_at": "2026-12-04T19:28:58+09:00",
+   "last_success_at": "2026-12-04T19:28:58+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "empty",
    "count": 0,
@@ -32,8 +32,8 @@ window.__SEMINAR_DATA__ = {
    "name": "MEXX",
    "color": "#1d4ed8",
    "site": "https://mexx.megastudy.net/",
-   "checked_at": "2026-12-04T05:48:55+09:00",
-   "last_success_at": "2026-12-04T05:48:55+09:00",
+   "checked_at": "2026-12-04T19:28:58+09:00",
+   "last_success_at": "2026-12-04T19:28:58+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "ok",
    "count": 6,
@@ -44,8 +44,8 @@ window.__SEMINAR_DATA__ = {
    "name": "시대인재",
    "color": "#7c3aed",
    "site": "https://www.sdij.com/aca/",
-   "checked_at": "2026-12-04T05:48:55+09:00",
-   "last_success_at": "2026-12-04T05:48:55+09:00",
+   "checked_at": "2026-12-04T19:28:58+09:00",
+   "last_success_at": "2026-12-04T19:28:58+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "empty",
    "count": 0,
@@ -56,7 +56,7 @@ window.__SEMINAR_DATA__ = {
    "name": "윤도영과학",
    "color": "#15803d",
    "site": "https://yoondyedu.com/",
-   "checked_at": "2026-12-04T05:48:55+09:00",
+   "checked_at": "2026-12-04T19:28:58+09:00",
    "last_success_at": "2026-10-08T09:38:27+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "fail",
@@ -68,8 +68,8 @@ window.__SEMINAR_DATA__ = {
    "name": "다원교육",
    "color": "#b91c1c",
    "site": "http://dawonedu.com/",
-   "checked_at": "2026-12-04T05:48:55+09:00",
-   "last_success_at": "2026-12-04T05:48:55+09:00",
+   "checked_at": "2026-12-04T19:28:58+09:00",
+   "last_success_at": "2026-12-04T19:28:58+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "empty",
    "count": 0,
@@ -80,7 +80,7 @@ window.__SEMINAR_DATA__ = {
    "name": "KNS",
    "color": "#a16207",
    "site": "https://www.knsedu.co.kr/",
-   "checked_at": "2026-12-04T05:48:55+09:00",
+   "checked_at": "2026-12-04T19:28:58+09:00",
    "last_success_at": "2026-10-13T11:19:33+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "fail",
@@ -92,7 +92,7 @@ window.__SEMINAR_DATA__ = {
    "name": "SNT",
    "color": "#be185d",
    "site": "https://www.sntedu.co.kr/",
-   "checked_at": "2026-12-04T05:48:55+09:00",
+   "checked_at": "2026-12-04T19:28:58+09:00",
    "last_success_at": "2026-10-27T09:08:43+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "fail",
@@ -104,15 +104,38 @@ window.__SEMINAR_DATA__ = {
    "name": "새움학원",
    "color": "#65a30d",
    "site": "https://saeumedu.com/",
-   "checked_at": "2026-12-04T05:48:55+09:00",
-   "last_success_at": "2026-12-04T05:48:55+09:00",
+   "checked_at": "2026-12-04T19:28:58+09:00",
+   "last_success_at": "2026-12-04T19:28:58+09:00",
    "first_success_at": "2026-09-20T20:50:58+09:00",
    "status": "ok",
-   "count": 29,
+   "count": 16,
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "mexx:13468",
+   "academy_key": "mexx",
+   "academy": "MEXX",
+   "title": "메가스터디입시전략연구소 남윤곤 소장",
+   "url": "http://mexx.megastudy.net/campus_common/2026/fair/view.asp?idx=13468&code=CD0405",
+   "posted_at": "2026-12-04",
+   "event_date": "2026-12-21",
+   "event_time": "14:00",
+   "event_text": "2026. 12. 21(월) 오후 2시",
+   "place": "MEXX 본관 6층",
+   "levels": [
+    "고등"
+   ],
+   "target": "고등",
+   "grades": [
+    "N수",
+    "고3"
+   ],
+   "first_seen": "2026-12-04",
+   "bootstrap": false,
+   "posted_is_estimated": true
+  },
   {
    "id": "mexx:13428",
    "academy_key": "mexx",
@@ -229,34 +252,11 @@ window.__SEMINAR_DATA__ = {
    "posted_is_estimated": true
   },
   {
-   "id": "mexx:13422",
-   "academy_key": "mexx",
-   "academy": "MEXX",
-   "title": "[예비고3] 박기호T 인문논술 설명회-1차",
-   "url": "http://mexx.megastudy.net/campus_common/2026/fair/view.asp?idx=13422&code=CD0405",
-   "posted_at": "2026-11-30",
-   "event_date": "2026-12-04",
-   "event_time": "14:30",
-   "event_text": "2026. 12. 04(금) 오후 2시 30분",
-   "place": "MEXX학원 (본관)",
-   "levels": [
-    "고등"
-   ],
-   "target": "고등",
-   "grades": [
-    "고2",
-    "예비고3"
-   ],
-   "first_seen": "2026-11-30",
-   "bootstrap": false,
-   "posted_is_estimated": true
-  },
-  {
    "id": "saeum:예비고3수리논술인문논술전략설명회2612126125",
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "예비고3 수리논술/인문논술 전략 설명회 (`26.12.1) (`26.12.5)",
-   "url": "https://saeumedu.com/Seminar02",
+   "url": "https://saeumedu.com/Seminar03",
    "posted_at": "2026-11-24",
    "event_date": "2026-12-05",
    "event_time": null,
@@ -267,7 +267,7 @@ window.__SEMINAR_DATA__ = {
    ],
    "target": "고등",
    "grades": [
-    "고2",
+    "고3",
     "예비고3"
    ],
    "first_seen": "2026-11-24",
@@ -279,7 +279,7 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "2028 예비고3 입시설명회 아우켈라 시대입시팀장 (`26.11.28)",
-   "url": "https://saeumedu.com/Seminar02",
+   "url": "https://saeumedu.com/Seminar03",
    "posted_at": "2026-11-24",
    "event_date": "2026-11-28",
    "event_time": null,
@@ -290,7 +290,7 @@ window.__SEMINAR_DATA__ = {
    ],
    "target": "고등",
    "grades": [
-    "고2",
+    "고3",
     "예비고3"
    ],
    "first_seen": "2026-11-24",
@@ -302,7 +302,7 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "2028 예비고3 입시설명회 이정형시대센터장 (`26.11.22)",
-   "url": "https://saeumedu.com/Seminar02",
+   "url": "https://saeumedu.com/Seminar03",
    "posted_at": "2026-11-16",
    "event_date": "2026-11-22",
    "event_time": null,
@@ -313,7 +313,7 @@ window.__SEMINAR_DATA__ = {
    ],
    "target": "고등",
    "grades": [
-    "고2",
+    "고3",
     "예비고3"
    ],
    "first_seen": "2026-11-16",
@@ -325,7 +325,7 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "예비고2 간담회 국어 이수진T/수학 정원석T (`26.11.21)",
-   "url": "https://saeumedu.com/Seminar01",
+   "url": "https://saeumedu.com/Seminar02",
    "posted_at": "2026-11-16",
    "event_date": "2026-11-21",
    "event_time": null,
@@ -336,7 +336,7 @@ window.__SEMINAR_DATA__ = {
    ],
    "target": "고등",
    "grades": [
-    "고1",
+    "고2",
     "예비고2"
    ],
    "first_seen": "2026-11-16",
@@ -348,7 +348,7 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "예비고3 입시설명회 (`26.11.14)",
-   "url": "https://saeumedu.com/Seminar02",
+   "url": "https://saeumedu.com/Seminar03",
    "posted_at": "2026-11-06",
    "event_date": "2026-11-14",
    "event_time": null,
@@ -359,7 +359,7 @@ window.__SEMINAR_DATA__ = {
    ],
    "target": "고등",
    "grades": [
-    "고2",
+    "고3",
     "예비고3"
    ],
    "first_seen": "2026-11-06",
@@ -371,7 +371,7 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "예비고3 입시설명회 (`26.11.10)",
-   "url": "https://saeumedu.com/Seminar02",
+   "url": "https://saeumedu.com/Seminar03",
    "posted_at": "2026-11-06",
    "event_date": "2026-11-10",
    "event_time": null,
@@ -382,7 +382,7 @@ window.__SEMINAR_DATA__ = {
    ],
    "target": "고등",
    "grades": [
-    "고2",
+    "고3",
     "예비고3"
    ],
    "first_seen": "2026-11-06",
@@ -394,7 +394,7 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "예비고2 학과 & 입시 설명회 (`26.11.7)",
-   "url": "https://saeumedu.com/Seminar01",
+   "url": "https://saeumedu.com/Seminar02",
    "posted_at": "2026-11-04",
    "event_date": "2026-11-07",
    "event_time": null,
@@ -405,7 +405,7 @@ window.__SEMINAR_DATA__ = {
    ],
    "target": "고등",
    "grades": [
-    "고1",
+    "고2",
     "예비고2"
    ],
    "first_seen": "2026-11-04",
@@ -417,19 +417,20 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "예비고1 학과 & 입시 설명회 (`26.11.5)",
-   "url": "https://saeumedu.com/Seminar04",
+   "url": "https://saeumedu.com/Seminar01",
    "posted_at": "2026-11-01",
    "event_date": "2026-11-05",
    "event_time": null,
    "event_text": null,
    "place": null,
    "levels": [
-    "중등"
+    "중등",
+    "고등"
    ],
-   "target": "중등",
+   "target": "중등·고등",
    "grades": [
     "예비고1",
-    "중등"
+    "고1"
    ],
    "first_seen": "2026-11-01",
    "bootstrap": false,
@@ -440,19 +441,18 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "27년 서울예/ 선화 합격자를 위한 내신 수능 전략 설명 (`26.10.30)",
-   "url": "https://saeumedu.com/Seminar04",
+   "url": "https://saeumedu.com/Seminar01",
    "posted_at": "2026-10-27",
    "event_date": "2026-10-30",
    "event_time": null,
    "event_text": null,
    "place": null,
    "levels": [
-    "중등",
     "고등"
    ],
-   "target": "중등·고등",
+   "target": "고등",
    "grades": [
-    "중등"
+    "고1"
    ],
    "first_seen": "2026-10-27",
    "bootstrap": false,
@@ -463,7 +463,7 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "예비고2 학과 & 입시 설명회 (`26.10.30)",
-   "url": "https://saeumedu.com/Seminar01",
+   "url": "https://saeumedu.com/Seminar02",
    "posted_at": "2026-10-25",
    "event_date": "2026-10-30",
    "event_time": null,
@@ -474,7 +474,7 @@ window.__SEMINAR_DATA__ = {
    ],
    "target": "고등",
    "grades": [
-    "고1",
+    "고2",
     "예비고2"
    ],
    "first_seen": "2026-10-25",
@@ -486,19 +486,20 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "예비고1 학과 & 입시 설명회 (`26.10.28)",
-   "url": "https://saeumedu.com/Seminar04",
+   "url": "https://saeumedu.com/Seminar01",
    "posted_at": "2026-10-20",
    "event_date": "2026-10-28",
    "event_time": null,
    "event_text": null,
    "place": null,
    "levels": [
-    "중등"
+    "중등",
+    "고등"
    ],
-   "target": "중등",
+   "target": "중등·고등",
    "grades": [
     "예비고1",
-    "중등"
+    "고1"
    ],
    "first_seen": "2026-10-20",
    "bootstrap": false,
@@ -509,19 +510,20 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "예비고1 학과& 입시 설명회 (`26.10.9)",
-   "url": "https://saeumedu.com/Seminar04",
+   "url": "https://saeumedu.com/Seminar01",
    "posted_at": "2026-10-05",
    "event_date": "2026-10-09",
    "event_time": null,
    "event_text": null,
    "place": null,
    "levels": [
-    "중등"
+    "중등",
+    "고등"
    ],
-   "target": "중등",
+   "target": "중등·고등",
    "grades": [
     "예비고1",
-    "중등"
+    "고1"
    ],
    "first_seen": "2026-10-05",
    "bootstrap": false,
@@ -532,7 +534,7 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "예비고3 입시설명회 및 브릿지수업 조기개강 (`26.10.8)",
-   "url": "https://saeumedu.com/Seminar02",
+   "url": "https://saeumedu.com/Seminar03",
    "posted_at": "2026-10-05",
    "event_date": "2026-10-08",
    "event_time": null,
@@ -543,7 +545,7 @@ window.__SEMINAR_DATA__ = {
    ],
    "target": "고등",
    "grades": [
-    "고2",
+    "고3",
     "예비고3"
    ],
    "first_seen": "2026-10-05",
@@ -555,19 +557,20 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "[예비고1] 수학 & 입시 설명회 (`26.9.29)",
-   "url": "https://saeumedu.com/Seminar04",
+   "url": "https://saeumedu.com/Seminar01",
    "posted_at": "2026-09-25",
    "event_date": "2026-09-29",
    "event_time": null,
    "event_text": null,
    "place": null,
    "levels": [
-    "중등"
+    "중등",
+    "고등"
    ],
-   "target": "중등",
+   "target": "중등·고등",
    "grades": [
     "예비고1",
-    "중등"
+    "고1"
    ],
    "first_seen": "2026-09-25",
    "bootstrap": false,
@@ -578,7 +581,7 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "예비고3 입시설명회 및 브릿지수업 조기개강 안내 (`26.09.27)",
-   "url": "https://saeumedu.com/Seminar02",
+   "url": "https://saeumedu.com/Seminar03",
    "posted_at": "2026-09-21",
    "event_date": "2026-09-27",
    "event_time": null,
@@ -589,7 +592,7 @@ window.__SEMINAR_DATA__ = {
    ],
    "target": "고등",
    "grades": [
-    "고2",
+    "고3",
     "예비고3"
    ],
    "first_seen": "2026-09-21",
@@ -601,308 +604,20 @@ window.__SEMINAR_DATA__ = {
    "academy_key": "saeum",
    "academy": "새움학원",
    "title": "이과 지망생(영재고)을 위한 예비고1 설명회 ('26.9.22)",
-   "url": "https://saeumedu.com/Seminar04",
+   "url": "https://saeumedu.com/Seminar01",
    "posted_at": "2026-09-20",
    "event_date": "2026-09-22",
    "event_time": null,
    "event_text": null,
    "place": null,
    "levels": [
-    "중등"
+    "중등",
+    "고등"
    ],
-   "target": "중등",
+   "target": "중등·고등",
    "grades": [
     "예비고1",
-    "중등"
-   ],
-   "first_seen": "2026-09-20",
-   "bootstrap": true,
-   "posted_is_estimated": true
-  },
-  {
-   "id": "saeum:연세대수리논술설명회26825",
-   "academy_key": "saeum",
-   "academy": "새움학원",
-   "title": "연세대 수리논술 설명회 (`26.8.25)",
-   "url": "https://saeumedu.com/Seminar03",
-   "posted_at": "2026-09-20",
-   "event_date": "2026-08-25",
-   "event_time": null,
-   "event_text": null,
-   "place": null,
-   "levels": [
-    "고등"
-   ],
-   "target": "고등",
-   "grades": [
-    "고3"
-   ],
-   "first_seen": "2026-09-20",
-   "bootstrap": true,
-   "posted_is_estimated": true
-  },
-  {
-   "id": "saeum:고12학기중간고사대비학교별영상설명회2687",
-   "academy_key": "saeum",
-   "academy": "새움학원",
-   "title": "고1 2학기 중간고사 대비 학교별 영상 설명회 (`26.8.7)",
-   "url": "https://saeumedu.com/Seminar01",
-   "posted_at": "2026-09-20",
-   "event_date": "2026-08-07",
-   "event_time": null,
-   "event_text": null,
-   "place": null,
-   "levels": [
-    "고등"
-   ],
-   "target": "고등",
-   "grades": [
     "고1"
-   ],
-   "first_seen": "2026-09-20",
-   "bootstrap": true,
-   "posted_is_estimated": true
-  },
-  {
-   "id": "saeum:고22028현실적인대입전략설명회2673",
-   "academy_key": "saeum",
-   "academy": "새움학원",
-   "title": "고2 2028 현실적인 대입전략 설명회 ('26.7.3)",
-   "url": "https://saeumedu.com/Seminar02",
-   "posted_at": "2026-09-20",
-   "event_date": "2026-07-03",
-   "event_time": null,
-   "event_text": null,
-   "place": null,
-   "levels": [
-    "고등"
-   ],
-   "target": "고등",
-   "grades": [
-    "고2"
-   ],
-   "first_seen": "2026-09-20",
-   "bootstrap": true,
-   "posted_is_estimated": true
-  },
-  {
-   "id": "saeum:26년고1설명회안내2669266122661826623",
-   "academy_key": "saeum",
-   "academy": "새움학원",
-   "title": "26년 고1 설명회 안내 (`26.6.9) (`26.6.12) ('26.6.18) ('26.6.23)",
-   "url": "https://saeumedu.com/Seminar01",
-   "posted_at": "2026-09-20",
-   "event_date": "2026-06-23",
-   "event_time": null,
-   "event_text": null,
-   "place": null,
-   "levels": [
-    "고등"
-   ],
-   "target": "고등",
-   "grades": [
-    "고1"
-   ],
-   "first_seen": "2026-09-20",
-   "bootstrap": true,
-   "posted_is_estimated": true
-  },
-  {
-   "id": "saeum:예비고1마지막설명회26622",
-   "academy_key": "saeum",
-   "academy": "새움학원",
-   "title": "예비고1 마지막 설명회 (`26.6.22)",
-   "url": "https://saeumedu.com/Seminar04",
-   "posted_at": "2026-09-20",
-   "event_date": "2026-06-22",
-   "event_time": null,
-   "event_text": null,
-   "place": null,
-   "levels": [
-    "중등"
-   ],
-   "target": "중등",
-   "grades": [
-    "예비고1",
-    "중등"
-   ],
-   "first_seen": "2026-09-20",
-   "bootstrap": true,
-   "posted_is_estimated": true
-  },
-  {
-   "id": "saeum:고2입시설명회윤환석아우켈라시대팀장26617",
-   "academy_key": "saeum",
-   "academy": "새움학원",
-   "title": "고2 입시 설명회 윤환석(아우켈라) 시대팀장 ('26.6.17)",
-   "url": "https://saeumedu.com/Seminar02",
-   "posted_at": "2026-09-20",
-   "event_date": "2026-06-17",
-   "event_time": null,
-   "event_text": null,
-   "place": null,
-   "levels": [
-    "고등"
-   ],
-   "target": "고등",
-   "grades": [
-    "고2"
-   ],
-   "first_seen": "2026-09-20",
-   "bootstrap": true,
-   "posted_is_estimated": true
-  },
-  {
-   "id": "saeum:고22028대입입시전략및학습방법설명회26612",
-   "academy_key": "saeum",
-   "academy": "새움학원",
-   "title": "고2 2028 대입 입시전략 및 학습방법 설명회 ('26.6.12)",
-   "url": "https://saeumedu.com/Seminar02",
-   "posted_at": "2026-09-20",
-   "event_date": "2026-06-12",
-   "event_time": null,
-   "event_text": null,
-   "place": null,
-   "levels": [
-    "고등"
-   ],
-   "target": "고등",
-   "grades": [
-    "고2"
-   ],
-   "first_seen": "2026-09-20",
-   "bootstrap": true,
-   "posted_is_estimated": true
-  },
-  {
-   "id": "saeum:26년고1수학5월간담회일정",
-   "academy_key": "saeum",
-   "academy": "새움학원",
-   "title": "26년 고1 수학 5월 간담회 일정",
-   "url": "https://saeumedu.com/Seminar01",
-   "posted_at": "2026-09-20",
-   "event_date": null,
-   "event_time": null,
-   "event_text": null,
-   "place": null,
-   "levels": [
-    "고등"
-   ],
-   "target": "고등",
-   "grades": [
-    "고1"
-   ],
-   "first_seen": "2026-09-20",
-   "bootstrap": true,
-   "posted_is_estimated": true
-  },
-  {
-   "id": "saeum:26년고1내신설명회일정",
-   "academy_key": "saeum",
-   "academy": "새움학원",
-   "title": "26년 고1 내신 설명회 일정",
-   "url": "https://saeumedu.com/Seminar01",
-   "posted_at": "2026-09-20",
-   "event_date": null,
-   "event_time": null,
-   "event_text": null,
-   "place": null,
-   "levels": [
-    "고등"
-   ],
-   "target": "고등",
-   "grades": [
-    "고1"
-   ],
-   "first_seen": "2026-09-20",
-   "bootstrap": true,
-   "posted_is_estimated": true
-  },
-  {
-   "id": "saeum:고36평분석및2027입시전략수립설명회1차682차69",
-   "academy_key": "saeum",
-   "academy": "새움학원",
-   "title": "고3 6평 분석 및 2027 입시전략 수립 설명회 ▶ 1차(6/8), 2차(6/9)",
-   "url": "https://saeumedu.com/Seminar03",
-   "posted_at": "2026-09-20",
-   "event_date": null,
-   "event_time": null,
-   "event_text": null,
-   "place": null,
-   "levels": [
-    "고등"
-   ],
-   "target": "고등",
-   "grades": [
-    "고3"
-   ],
-   "first_seen": "2026-09-20",
-   "bootstrap": true,
-   "posted_is_estimated": true
-  },
-  {
-   "id": "saeum:25년고2여름방학학습전략입시설명회",
-   "academy_key": "saeum",
-   "academy": "새움학원",
-   "title": "25년 고2 여름방학 학습전략 & 입시 설명회",
-   "url": "https://saeumedu.com/Seminar03",
-   "posted_at": "2026-09-20",
-   "event_date": null,
-   "event_time": null,
-   "event_text": null,
-   "place": null,
-   "levels": [
-    "고등"
-   ],
-   "target": "고등",
-   "grades": [
-    "고2",
-    "고3"
-   ],
-   "first_seen": "2026-09-20",
-   "bootstrap": true,
-   "posted_is_estimated": true
-  },
-  {
-   "id": "saeum:숙명졸업선배한테직접듣는숙명2공부법",
-   "academy_key": "saeum",
-   "academy": "새움학원",
-   "title": "숙명 졸업선배한테 직접 듣는 숙명2 공부법",
-   "url": "https://saeumedu.com/Seminar03",
-   "posted_at": "2026-09-20",
-   "event_date": null,
-   "event_time": null,
-   "event_text": null,
-   "place": null,
-   "levels": [
-    "고등"
-   ],
-   "target": "고등",
-   "grades": [
-    "고3"
-   ],
-   "first_seen": "2026-09-20",
-   "bootstrap": true,
-   "posted_is_estimated": true
-  },
-  {
-   "id": "saeum:26년중3학과입시설명회1차632차618",
-   "academy_key": "saeum",
-   "academy": "새움학원",
-   "title": "26년 중3 학과+입시설명회 ▶ 1차(6/3), 2차(6/18)",
-   "url": "https://saeumedu.com/Seminar04",
-   "posted_at": "2026-09-20",
-   "event_date": null,
-   "event_time": null,
-   "event_text": null,
-   "place": null,
-   "levels": [
-    "중등"
-   ],
-   "target": "중등",
-   "grades": [
-    "중3",
-    "중등"
    ],
    "first_seen": "2026-09-20",
    "bootstrap": true,
