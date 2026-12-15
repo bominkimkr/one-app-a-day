@@ -1,6 +1,6 @@
 // collect.py 가 data.json 과 함께 자동 생성합니다. 직접 고치지 마세요.
 window.__SEMINAR_DATA__ = {
- "generated_at": "2026-12-14T18:17:01+09:00",
+ "generated_at": "2026-12-16T00:11:28+09:00",
  "source_note": "각 학원 공식 홈페이지의 설명회·공지 게시판에서 제목/일정/링크만 수집합니다. 자세한 내용은 원문 링크에서 확인하세요.",
  "academies": [
   {
@@ -8,8 +8,8 @@ window.__SEMINAR_DATA__ = {
    "name": "대찬학원",
    "color": "#c2410c",
    "site": "https://www.daechanedu.com/",
-   "checked_at": "2026-12-14T18:17:01+09:00",
-   "last_success_at": "2026-12-14T18:17:01+09:00",
+   "checked_at": "2026-12-16T00:11:28+09:00",
+   "last_success_at": "2026-12-16T00:11:28+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "empty",
    "count": 0,
@@ -20,8 +20,8 @@ window.__SEMINAR_DATA__ = {
    "name": "세정학원",
    "color": "#0e7490",
    "site": "https://sejungedu.com/",
-   "checked_at": "2026-12-14T18:17:01+09:00",
-   "last_success_at": "2026-12-14T18:17:01+09:00",
+   "checked_at": "2026-12-16T00:11:28+09:00",
+   "last_success_at": "2026-12-16T00:11:28+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "empty",
    "count": 0,
@@ -32,11 +32,11 @@ window.__SEMINAR_DATA__ = {
    "name": "MEXX",
    "color": "#1d4ed8",
    "site": "https://mexx.megastudy.net/",
-   "checked_at": "2026-12-14T18:17:01+09:00",
-   "last_success_at": "2026-12-14T18:17:01+09:00",
+   "checked_at": "2026-12-16T00:11:28+09:00",
+   "last_success_at": "2026-12-16T00:11:28+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "ok",
-   "count": 1,
+   "count": 7,
    "error": null
   },
   {
@@ -44,8 +44,8 @@ window.__SEMINAR_DATA__ = {
    "name": "시대인재",
    "color": "#7c3aed",
    "site": "https://www.sdij.com/aca/",
-   "checked_at": "2026-12-14T18:17:01+09:00",
-   "last_success_at": "2026-12-14T18:17:01+09:00",
+   "checked_at": "2026-12-16T00:11:28+09:00",
+   "last_success_at": "2026-12-16T00:11:28+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "empty",
    "count": 0,
@@ -56,7 +56,7 @@ window.__SEMINAR_DATA__ = {
    "name": "윤도영과학",
    "color": "#15803d",
    "site": "https://yoondyedu.com/",
-   "checked_at": "2026-12-14T18:17:01+09:00",
+   "checked_at": "2026-12-16T00:11:28+09:00",
    "last_success_at": "2026-10-08T09:38:27+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "fail",
@@ -68,8 +68,8 @@ window.__SEMINAR_DATA__ = {
    "name": "다원교육",
    "color": "#b91c1c",
    "site": "http://dawonedu.com/",
-   "checked_at": "2026-12-14T18:17:01+09:00",
-   "last_success_at": "2026-12-14T18:17:01+09:00",
+   "checked_at": "2026-12-16T00:11:28+09:00",
+   "last_success_at": "2026-12-16T00:11:28+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "empty",
    "count": 0,
@@ -80,7 +80,7 @@ window.__SEMINAR_DATA__ = {
    "name": "KNS",
    "color": "#a16207",
    "site": "https://www.knsedu.co.kr/",
-   "checked_at": "2026-12-14T18:17:01+09:00",
+   "checked_at": "2026-12-16T00:11:28+09:00",
    "last_success_at": "2026-10-13T11:19:33+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "fail",
@@ -92,7 +92,7 @@ window.__SEMINAR_DATA__ = {
    "name": "SNT",
    "color": "#be185d",
    "site": "https://www.sntedu.co.kr/",
-   "checked_at": "2026-12-14T18:17:01+09:00",
+   "checked_at": "2026-12-16T00:11:28+09:00",
    "last_success_at": "2026-10-27T09:08:43+09:00",
    "first_success_at": "2026-09-09T14:11:59+09:00",
    "status": "fail",
@@ -104,8 +104,8 @@ window.__SEMINAR_DATA__ = {
    "name": "새움학원",
    "color": "#65a30d",
    "site": "https://saeumedu.com/",
-   "checked_at": "2026-12-14T18:17:01+09:00",
-   "last_success_at": "2026-12-14T18:17:01+09:00",
+   "checked_at": "2026-12-16T00:11:28+09:00",
+   "last_success_at": "2026-12-16T00:11:28+09:00",
    "first_success_at": "2026-09-20T20:50:58+09:00",
    "status": "ok",
    "count": 17,
@@ -113,6 +113,147 @@ window.__SEMINAR_DATA__ = {
   }
  ],
  "items": [
+  {
+   "id": "mexx:13545",
+   "academy_key": "mexx",
+   "academy": "MEXX",
+   "title": "의대 프라이빗 설명회 (수시 6관왕 초청)",
+   "url": "http://mexx.megastudy.net/campus_common/2026/fair/view.asp?idx=13545&code=CD0405",
+   "posted_at": "2026-12-16",
+   "event_date": "2027-01-15",
+   "event_time": "19:00",
+   "event_text": "2027. 01. 15(금) 오후 7시",
+   "place": "MEXX학원 (본관)",
+   "levels": [
+    "중등",
+    "고등"
+   ],
+   "target": "중등·고등",
+   "grades": [
+    "중3",
+    "고1",
+    "고2"
+   ],
+   "first_seen": "2026-12-16",
+   "bootstrap": false,
+   "posted_is_estimated": true
+  },
+  {
+   "id": "mexx:13529",
+   "academy_key": "mexx",
+   "academy": "MEXX",
+   "title": "2027 대원외고 신입생 학습전략 설명회",
+   "url": "http://mexx.megastudy.net/campus_common/2026/fair/view.asp?idx=13529&code=CD0405",
+   "posted_at": "2026-12-16",
+   "event_date": "2026-12-25",
+   "event_time": "14:00",
+   "event_text": "2026. 12. 25(금) 오후 2시",
+   "place": "MEXX 본관 (추후안내)",
+   "levels": [
+    "중등",
+    "고등"
+   ],
+   "target": "중등·고등",
+   "grades": [
+    "고교선택",
+    "중3"
+   ],
+   "first_seen": "2026-12-16",
+   "bootstrap": false,
+   "posted_is_estimated": true
+  },
+  {
+   "id": "mexx:13530",
+   "academy_key": "mexx",
+   "academy": "MEXX",
+   "title": "2027 중동고 신입생 학습전략 설명회",
+   "url": "http://mexx.megastudy.net/campus_common/2026/fair/view.asp?idx=13530&code=CD0405",
+   "posted_at": "2026-12-16",
+   "event_date": "2026-12-25",
+   "event_time": "14:00",
+   "event_text": "2026. 12. 25(금) 오후 2시",
+   "place": "MEXX 본관 (추후안내)",
+   "levels": [
+    "중등",
+    "고등"
+   ],
+   "target": "중등·고등",
+   "grades": [
+    "중3"
+   ],
+   "first_seen": "2026-12-16",
+   "bootstrap": false,
+   "posted_is_estimated": true
+  },
+  {
+   "id": "mexx:13532",
+   "academy_key": "mexx",
+   "academy": "MEXX",
+   "title": "2027 한대부고 신입생 학습전략 설명회",
+   "url": "http://mexx.megastudy.net/campus_common/2026/fair/view.asp?idx=13532&code=CD0405",
+   "posted_at": "2026-12-16",
+   "event_date": "2026-12-25",
+   "event_time": "14:00",
+   "event_text": "2026. 12. 25(금) 오후 2시",
+   "place": "MEXX 본관 (추후안내)",
+   "levels": [
+    "중등",
+    "고등"
+   ],
+   "target": "중등·고등",
+   "grades": [
+    "중3"
+   ],
+   "first_seen": "2026-12-16",
+   "bootstrap": false,
+   "posted_is_estimated": true
+  },
+  {
+   "id": "mexx:13531",
+   "academy_key": "mexx",
+   "academy": "MEXX",
+   "title": "2027 휘문고 신입생 학습전략 설명회 (1차)",
+   "url": "http://mexx.megastudy.net/campus_common/2026/fair/view.asp?idx=13531&code=CD0405",
+   "posted_at": "2026-12-16",
+   "event_date": "2026-12-25",
+   "event_time": "14:00",
+   "event_text": "2026. 12. 25(금) 오후 2시",
+   "place": "MEXX 본관 (추후안내)",
+   "levels": [
+    "중등",
+    "고등"
+   ],
+   "target": "중등·고등",
+   "grades": [
+    "중3"
+   ],
+   "first_seen": "2026-12-16",
+   "bootstrap": false,
+   "posted_is_estimated": true
+  },
+  {
+   "id": "mexx:13533",
+   "academy_key": "mexx",
+   "academy": "MEXX",
+   "title": "2027 휘문고 신입생 학습전략 설명회 (2차)",
+   "url": "http://mexx.megastudy.net/campus_common/2026/fair/view.asp?idx=13533&code=CD0405",
+   "posted_at": "2026-12-16",
+   "event_date": "2026-12-25",
+   "event_time": "19:00",
+   "event_text": "2026. 12. 25(금) 오후 7시",
+   "place": "MEXX 본관 (추후안내)",
+   "levels": [
+    "중등",
+    "고등"
+   ],
+   "target": "중등·고등",
+   "grades": [
+    "중3"
+   ],
+   "first_seen": "2026-12-16",
+   "bootstrap": false,
+   "posted_is_estimated": true
+  },
   {
    "id": "saeum:소현도T중동고합격자수학단독콘서트261211",
    "academy_key": "saeum",
