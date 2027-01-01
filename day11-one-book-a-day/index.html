@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나를 위한 하루</title>
+<meta name="description" content="하루에 책 한 권, 일본어 한 문장">
+<meta name="apple-mobile-web-app-title" content="나를 위한 하루">
+<meta name="theme-color" content="#e9eef1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141a24" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<style>
+  :root {
+    --bg: #e9eef1; --paper: #fbfcfc; --ink: #1d2a44; --soft: #5a677d;
+    --line: #cfd8de; --stamp: #cf3a2b; --on-ink: #fbfcfc; --slot: #dde5ea;
+    --serif: "Gowun Batang", "AppleMyungjo", "Noto Serif KR", serif;
+    --jp: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141a24; --paper: #1e2633; --ink: #e8edf3; --soft: #a2aec0;
+      --line: #344054; --stamp: #f0695a; --on-ink: #141a24; --slot: #283243; }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+  main { max-width: 520px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 20px calc(100px + env(safe-area-inset-bottom)); }
+  h1, h2 { font-family: var(--serif); margin: 0; font-weight: 700; line-height: 1.35; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .top h1 { font-size: 27px; }
+  .top p { margin: 0; color: var(--soft); font-size: 14px; }
+  .arrows { display: flex; gap: 6px; }
+  .arrow { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: none; font-size: 18px; }
+  .arrow:disabled { opacity: .3; cursor: default; }
+
+  .cover { position: relative; width: min(66%, 250px); aspect-ratio: 3/4; margin: 0 auto 16px; background: var(--slot); display: grid; place-items: center; text-align: center; border-radius: 3px 8px 8px 3px; }
+  .cover.empty { border: 1.5px dashed var(--soft); }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; box-shadow: 0 14px 28px -12px rgba(15,25,45,.55); }
+  .cover p { margin: 0; padding: 16px; font-family: var(--serif); font-size: 18px; }
+  .stamp { display: grid; place-items: center; background: var(--stamp); color: #fff; font-family: var(--jp); font-weight: 700; border-radius: 22%; }
+  @media (prefers-color-scheme: dark) { .stamp { color: #141a24; } }
+  .cover .stamp { position: absolute; right: -16px; bottom: -12px; width: 58px; height: 58px; font-size: 32px; transform: rotate(-7deg); }
+  .cover .stamp.hit { animation: hit .32s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes hit { from { transform: rotate(-16deg) scale(1.9); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cover .stamp.hit { animation: none; } }
+
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  .btn { min-height: 48px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--ink); background: none; font-weight: 600; }
+  .btn.main { background: var(--ink); color: var(--on-ink); }
+  .text { border: 0; background: none; min-height: 44px; padding: 8px 4px; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; font-size: 14px; }
+
+  details { margin-top: 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { color: var(--soft); font-weight: 400; font-size: 14px; }
+  label { display: block; font-size: 14px; color: var(--soft); margin-bottom: 14px; }
+  input[type=text], textarea { display: block; width: 100%; margin-top: 4px; padding: 11px 13px; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+  textarea { min-height: 76px; resize: vertical; line-height: 1.6; }
+
+  .jp { margin-top: 30px; background: var(--paper); border-radius: 14px; padding: 20px; }
+  .jp h2 { font-size: 18px; display: flex; justify-content: space-between; align-items: baseline; }
+  .jp h2 small { font: 400 13px/1.4 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: var(--soft); }
+  .jp-line { font-family: var(--jp); font-size: 25px; line-height: 1.55; margin: 14px 0 2px; word-break: normal; }
+  .kana { color: var(--soft); margin: 0 0 14px; word-break: normal; }
+  .meaning { width: 100%; text-align: left; border: 0; border-left: 3px solid var(--stamp); background: none; padding: 6px 0 6px 12px; min-height: 48px; margin-bottom: 14px; display: block; }
+  .meaning b { display: block; font-weight: 600; } .meaning small { color: var(--soft); font-size: 14px; }
+  .jp label { margin: 14px 0 0; }
+
+  .tally { text-align: center; color: var(--soft); margin: 24px 0 0; font-size: 14px; }
+  .week, .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .week { text-align: center; color: var(--soft); font-size: 13px; margin-bottom: 6px; }
+  .cell { position: relative; aspect-ratio: 3/4; border: 0; padding: 0; border-radius: 4px; background: var(--paper); overflow: hidden; }
+  .cell:disabled { background: none; opacity: .45; cursor: default; }
+  .cell.today { box-shadow: 0 0 0 2px var(--ink); }
+  .cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cell span { position: absolute; top: 2px; left: 4px; font-size: 12px; }
+  .cell.has span { background: rgba(15,22,36,.72); color: #fff; padding: 0 4px; border-radius: 3px; left: 2px; line-height: 1.4; }
+  .cell i { position: absolute; right: 2px; bottom: 2px; width: 17px; height: 17px; font-size: 11px; font-style: normal; }
+  .legend { color: var(--soft); font-size: 14px; display: flex; align-items: center; gap: 6px; margin: 14px 0; }
+  .legend i { width: 18px; height: 18px; font-size: 11px; font-style: normal; }
+
+  .shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 14px; align-items: start; }
+  .book { border: 0; background: none; padding: 0; text-align: left; font-size: 13px; line-height: 1.4; }
+  .book img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 2px 5px 5px 2px; box-shadow: 0 8px 14px -8px rgba(15,25,45,.55); display: block; margin-bottom: 7px; }
+  .book small { display: block; color: var(--soft); font-size: 13px; }
+  .none { text-align: center; color: var(--soft); padding: 50px 10px; }
+  .backup { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .backup p { margin: 0 0 10px; color: var(--soft); font-size: 14px; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { border-bottom: 1px solid var(--line); padding: 14px 0; display: flex; gap: 12px; align-items: flex-start; }
+  .list div { flex: 1; min-width: 0; } .list p { margin: 0; }
+  .list .j { font-family: var(--jp); font-size: 19px; word-break: normal; } .list .s { color: var(--soft); font-size: 14px; }
+  .list .say { border: 1px solid var(--line); background: none; border-radius: 50%; width: 44px; height: 44px; flex: none; }
+
+  nav { position: fixed; inset: auto 0 0; background: var(--paper); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  nav div { max-width: 520px; margin: auto; display: flex; }
+  nav button { flex: 1; min-height: 58px; border: 0; background: none; color: var(--soft); border-top: 3px solid transparent; }
+  nav button[aria-current=page] { color: var(--ink); font-weight: 700; border-top-color: var(--stamp); }
+  #toast { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--on-ink); padding: 11px 18px; border-radius: 10px; font-size: 14px; width: max-content; max-width: 88vw; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  #toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+  <section id="day">
+    <div class="top">
+      <div><p id="dayNo"></p><h1 id="dayTitle"></h1></div>
+      <div class="arrows"><button class="arrow" id="prevDay" aria-label="전날">‹</button><button class="arrow" id="nextDay" aria-label="다음 날">›</button></div>
+    </div>
+    <div class="cover" id="cover"></div>
+    <div class="row">
+      <button class="btn main" id="shoot">표지 찍기</button>
+      <button class="btn" id="pick">앨범에서 고르기</button>
+    </div>
+    <input type="file" id="camera" accept="image/*" capture="environment" hidden>
+    <input type="file" id="album" accept="image/*" hidden>
+    <details id="more">
+      <summary>한 문장 · 느낀 점 <span>선택</span></summary>
+      <label>책 제목<input type="text" id="title" maxlength="100"></label>
+      <label>마음에 남은 한 문장<textarea id="quote"></textarea></label>
+      <label>느낀 점<textarea id="note"></textarea></label>
+    </details>
+    <div style="text-align:center"><button class="text" id="removePhoto">표지 사진 지우기</button></div>
+
+    <div class="jp">
+      <h2>일본어 한 문장 <small id="jpRound"></small></h2>
+      <p class="jp-line" id="jpLine" lang="ja"></p>
+      <p class="kana" id="jpKana" lang="ja"></p>
+      <button class="meaning" id="meaning"></button>
+      <div class="row">
+        <button class="btn" id="say">발음 듣기</button>
+        <button class="btn" id="jpDone"></button>
+      </div>
+      <label>오늘 내가 배운 일본어 (선택)<input type="text" id="myjp" maxlength="200"></label>
+    </div>
+    <p class="tally" id="tally"></p>
+  </section>
+
+  <section id="cal" hidden>
+    <div class="top">
+      <div><p id="calCount"></p><h1 id="calTitle"></h1></div>
+      <div class="arrows"><button class="arrow" id="prevMon" aria-label="이전 달">‹</button><button class="arrow" id="nextMon" aria-label="다음 달">›</button></div>
+    </div>
+    <div class="week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+    <div class="grid" id="grid"></div>
+    <p class="legend"><i class="stamp">日</i> 일본어까지 한 날. 날짜를 누르면 그날 기록이 열려요.</p>
+  </section>
+
+  <section id="shelfView" hidden>
+    <div class="top"><div><p id="shelfCount"></p><h1>내 책장</h1></div></div>
+    <div class="shelf" id="shelf"></div>
+    <p class="none" id="shelfNone">첫 표지를 올리면 여기에 꽂혀요.</p>
+    <div class="backup">
+      <p>기록은 이 기기의 브라우저에만 저장돼요. 한 달에 한 번 백업 파일을 받아두세요.</p>
+      <div class="row"><button class="btn" id="export">백업 받기</button><button class="btn" id="import">백업 불러오기</button></div>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <section id="jpView" hidden>
+    <div class="top"><div><p id="jpCount"></p><h1>외운 일본어</h1></div></div>
+    <ul class="list" id="jpList"></ul>
+    <p class="none" id="jpNone">오늘 문장을 외우면 여기에 모여요.</p>
+  </section>
+</main>
+<nav><div>
+  <button data-view="day" aria-current="page">오늘</button><button data-view="cal">달력</button><button data-view="shelfView">책장</button><button data-view="jpView">일본어</button>
+</div></nav>
+<div id="toast" role="status"></div>
+
+<script>
+// 일본어 | 읽기 | 뜻 | 포인트
+const JP = `
+明けましておめでとうございます。|あけましておめでとうございます。|새해 복 많이 받으세요.|새해가 된 뒤에 하는 인사
+今年もよろしくお願いします。|ことしもよろしくおねがいします。|올해도 잘 부탁드립니다.|今年 = 올해
+今日は私のための一日です。|きょうはわたしのためのいちにちです。|오늘은 나를 위한 하루입니다.|〜のための = ~를 위한
+毎日本を一冊読みます。|まいにちほんをいっさつよみます。|매일 책을 한 권 읽습니다.|冊(さつ) = 책을 세는 단위
+この本はとても面白いです。|このほんはとてもおもしろいです。|이 책은 아주 재미있어요.|面白い = 재미있다
+朝、コーヒーを飲みます。|あさ、コーヒーをのみます。|아침에 커피를 마십니다.|を = ~을/를
+少し休みましょう。|すこしやすみましょう。|조금 쉽시다.|〜ましょう = ~합시다
+今日は寒いですね。|きょうはさむいですね。|오늘은 춥네요.|寒い = 춥다
+ゆっくり話してください。|ゆっくりはなしてください。|천천히 말해 주세요.|〜てください = ~해 주세요
+もう一度お願いします。|もういちどおねがいします。|한 번 더 부탁합니다.|もう一度 = 한 번 더
+日本語を勉強しています。|にほんごをべんきょうしています。|일본어를 공부하고 있어요.|〜ています = ~하고 있다
+まだ上手ではありません。|まだじょうずではありません。|아직 잘하지는 못해요.|上手 = 잘함
+少しだけ分かります。|すこしだけわかります。|조금만 알아요.|だけ = ~만
+図書館へ行きます。|としょかんへいきます。|도서관에 갑니다.|へ는 조사일 때 '에'로 발음
+静かな場所が好きです。|しずかなばしょがすきです。|조용한 곳을 좋아해요.|〜が好き = ~을 좋아하다
+家族と晩ご飯を食べました。|かぞくとばんごはんをたべました。|가족과 저녁을 먹었어요.|〜ました = ~했습니다
+娘が二人います。|むすめがふたりいます。|딸이 둘 있어요.|います = (사람이) 있다
+友達に会いたいです。|ともだちにあいたいです。|친구를 만나고 싶어요.|〜に会う = ~을 만나다
+窓を開けてもいいですか。|まどをあけてもいいですか。|창문을 열어도 될까요?|〜てもいいですか = ~해도 됩니까
+ちょっと待ってください。|ちょっとまってください。|잠깐 기다려 주세요.|待つ = 기다리다
+これはいくらですか。|これはいくらですか。|이거 얼마예요?|いくら = 얼마
+おすすめは何ですか。|おすすめはなんですか。|추천 메뉴는 뭐예요?|おすすめ = 추천
+これを一つください。|これをひとつください。|이거 하나 주세요.|一つ = 한 개
+とてもおいしかったです。|とてもおいしかったです。|정말 맛있었어요.|い형용사 과거 = 〜かった
+駅はどこですか。|えきはどこですか。|역은 어디예요?|どこ = 어디
+右に曲がってください。|みぎにまがってください。|오른쪽으로 도세요.|曲がる = 돌다, 꺾다
+歩いて十分かかります。|あるいてじゅっぷんかかります。|걸어서 10분 걸려요.|かかる = (시간이) 걸리다
+電車の中で本を読みます。|でんしゃのなかでほんをよみます。|전철 안에서 책을 읽어요.|で = ~에서
+雨が降りそうです。|あめがふりそうです。|비가 올 것 같아요.|〜そうです = ~할 것 같다
+傘を持って行きます。|かさをもっていきます。|우산을 가져갑니다.|持って行く = 가져가다
+一月も今日で終わりです。|いちがつもきょうでおわりです。|1월도 오늘로 끝이에요.|終わり = 끝
+ここまでよく頑張りました。|ここまでよくがんばりました。|여기까지 잘 해냈어요.|頑張る = 힘내다, 노력하다
+また新しい本を始めます。|またあたらしいほんをはじめます。|또 새 책을 시작합니다.|始める = 시작하다
+好きな作家は誰ですか。|すきなさっかはだれですか。|좋아하는 작가는 누구예요?|誰 = 누구
+この言葉が心に残りました。|このことばがこころにのこりました。|이 말이 마음에 남았어요.|心に残る = 마음에 남다
+本を読むと元気が出ます。|ほんをよむとげんきがでます。|책을 읽으면 기운이 나요.|〜と = ~하면
+時間がある時に読みます。|じかんがあるときによみます。|시간이 있을 때 읽어요.|〜時 = ~할 때
+最後まで読みました。|さいごまでよみました。|끝까지 읽었어요.|まで = ~까지
+半分だけ読みました。|はんぶんだけよみました。|절반만 읽었어요.|半分 = 절반
+続きが気になります。|つづきがきになります。|뒷이야기가 궁금해요.|気になる = 신경 쓰이다, 궁금하다
+涙が出ました。|なみだがでました。|눈물이 났어요.|涙 = 눈물
+たくさん笑いました。|たくさんわらいました。|많이 웃었어요.|笑う = 웃다
+眠いですが、少し読みます。|ねむいですが、すこしよみます。|졸리지만 조금 읽을게요.|〜が = ~지만
+早く寝たほうがいいですよ。|はやくねたほうがいいですよ。|일찍 자는 게 좋아요.|〜たほうがいい = ~하는 편이 좋다
+チョコレートをもらいました。|チョコレートをもらいました。|초콜릿을 받았어요.|もらう = 받다
+プレゼントをあげました。|プレゼントをあげました。|선물을 줬어요.|あげる = (남에게) 주다
+友達が本をくれました。|ともだちがほんをくれました。|친구가 책을 줬어요.|くれる = (나에게) 주다
+お茶でも飲みませんか。|おちゃでものみませんか。|차라도 마실래요?|〜ませんか = ~하지 않을래요?
+いいですね。行きましょう。|いいですね。いきましょう。|좋네요. 가요.|제안에 답할 때
+今日はちょっと忙しいです。|きょうはちょっといそがしいです。|오늘은 좀 바빠요.|ちょっと = 좀
+明日なら大丈夫です。|あしたならだいじょうぶです。|내일이라면 괜찮아요.|なら = ~라면
+何時に会いましょうか。|なんじにあいましょうか。|몇 시에 만날까요?|何時 = 몇 시
+遅れてすみません。|おくれてすみません。|늦어서 죄송해요.|遅れる = 늦다
+気にしないでください。|きにしないでください。|신경 쓰지 마세요.|〜ないでください = ~하지 마세요
+おかげさまで元気です。|おかげさまでげんきです。|덕분에 잘 지내요.|안부에 답하는 표현
+久しぶりですね。|ひさしぶりですね。|오랜만이네요.|久しぶり = 오랜만
+お元気でしたか。|おげんきでしたか。|잘 지내셨어요?|でしたか = ~였습니까
+手伝ってくれてありがとう。|てつだってくれてありがとう。|도와줘서 고마워.|〜てくれて = ~해 줘서
+もうすぐ春ですね。|もうすぐはるですね。|이제 곧 봄이네요.|もうすぐ = 이제 곧
+花が咲きました。|はながさきました。|꽃이 피었어요.|咲く = 피다
+新しいことを始めたいです。|あたらしいことをはじめたいです。|새로운 일을 시작하고 싶어요.|〜たい = ~하고 싶다
+散歩しながら考えました。|さんぽしながらかんがえました。|산책하면서 생각했어요.|〜ながら = ~하면서
+空がきれいですね。|そらがきれいですね。|하늘이 예쁘네요.|きれい는 な형용사
+写真を撮ってもいいですか。|しゃしんをとってもいいですか。|사진을 찍어도 돼요?|撮る = 찍다
+窓から海が見えます。|まどからうみがみえます。|창문으로 바다가 보여요.|見える = 보이다
+鳥の声が聞こえます。|とりのこえがきこえます。|새소리가 들려요.|聞こえる = 들리다
+日本へ行ったことがあります。|にほんへいったことがあります。|일본에 가 본 적이 있어요.|〜たことがある = ~한 적이 있다
+京都へ行ってみたいです。|きょうとへいってみたいです。|교토에 가 보고 싶어요.|〜てみたい = ~해 보고 싶다
+一人で旅行するのも好きです。|ひとりでりょこうするのもすきです。|혼자 여행하는 것도 좋아해요.|一人で = 혼자서
+予約した者ですが。|よやくしたものですが。|예약한 사람인데요.|식당이나 숙소에서 쓰는 말
+英語のメニューはありますか。|えいごのメニューはありますか。|영어 메뉴 있어요?|あります = (사물이) 있다
+カードで払えますか。|カードではらえますか。|카드로 낼 수 있어요?|払える = 낼 수 있다(가능형)
+袋はいりません。|ふくろはいりません。|봉투는 필요 없어요.|いる = 필요하다
+試着してもいいですか。|しちゃくしてもいいですか。|입어 봐도 될까요?|試着 = 시착
+もう少し大きいのはありますか。|もうすこしおおきいのはありますか。|조금 더 큰 것 있어요?|の = ~것
+道に迷いました。|みちにまよいました。|길을 잃었어요.|迷う = 헤매다
+ここで降ります。|ここでおります。|여기서 내려요.|降りる = 내리다
+次の駅で乗り換えます。|つぎのえきでのりかえます。|다음 역에서 갈아타요.|乗り換える = 갈아타다
+忘れ物をしました。|わすれものをしました。|물건을 두고 왔어요.|忘れ物 = 두고 온 물건
+助かりました。|たすかりました。|덕분에 살았어요.|도움을 받았을 때
+今日は何もしたくないです。|きょうはなにもしたくないです。|오늘은 아무것도 하고 싶지 않아요.|〜たくない = ~하고 싶지 않다
+無理しないでくださいね。|むりしないでくださいね。|무리하지 마세요.|無理する = 무리하다
+ゆっくり休んでください。|ゆっくりやすんでください。|푹 쉬세요.|休む = 쉬다
+自分のペースでいいです。|じぶんのペースでいいです。|내 속도대로 하면 돼요.|自分 = 자기 자신
+少しずつ上手になります。|すこしずつじょうずになります。|조금씩 잘하게 돼요.|〜になる = ~하게 되다
+間違えても大丈夫です。|まちがえてもだいじょうぶです。|틀려도 괜찮아요.|〜ても = ~해도
+毎日続けることが大切です。|まいにちつづけることがたいせつです。|매일 계속하는 것이 중요해요.|大切 = 소중함, 중요함
+分からない言葉を調べます。|わからないことばをしらべます。|모르는 단어를 찾아봐요.|調べる = 조사하다, 찾아보다
+この漢字は何と読みますか。|このかんじはなんとよみますか。|이 한자는 어떻게 읽어요?|何と = 뭐라고
+今月もよく読みました。|こんげつもよくよみました。|이번 달도 많이 읽었어요.|今月 = 이번 달
+桜を見に行きましょう。|さくらをみにいきましょう。|벚꽃 보러 가요.|〜に行く = ~하러 가다
+お弁当を作りました。|おべんとうをつくりました。|도시락을 만들었어요.|作る = 만들다
+暖かくなりましたね。|あたたかくなりましたね。|따뜻해졌네요.|い형용사 + くなる = ~해지다
+風が気持ちいいです。|かぜがきもちいいです。|바람이 기분 좋아요.|気持ちいい = 기분 좋다
+公園で本を読みました。|こうえんでほんをよみました。|공원에서 책을 읽었어요.|公園 = 공원
+掃除をしてから出かけます。|そうじをしてからでかけます。|청소를 하고 나서 외출해요.|〜てから = ~하고 나서
+寝る前に日記を書きます。|ねるまえににっきをかきます。|자기 전에 일기를 써요.|〜前に = ~하기 전에
+起きたばかりです。|おきたばかりです。|막 일어났어요.|〜たばかり = 막 ~한 참
+朝ご飯を食べないで来ました。|あさごはんをたべないできました。|아침을 안 먹고 왔어요.|〜ないで = ~하지 않고
+鍵を閉めるのを忘れました。|かぎをしめるのをわすれました。|문 잠그는 걸 잊었어요.|忘れる = 잊다
+電話しなければなりません。|でんわしなければなりません。|전화해야 해요.|〜なければならない = ~해야 한다
+急がなくてもいいです。|いそがなくてもいいです。|서두르지 않아도 돼요.|〜なくてもいい = ~하지 않아도 된다
+日本語で話すことができます。|にほんごではなすことができます。|일본어로 말할 수 있어요.|〜ことができる = ~할 수 있다
+辞書なしで読めました。|じしょなしでよめました。|사전 없이 읽을 수 있었어요.|なしで = ~없이
+この本は思ったより難しいです。|このほんはおもったよりむずかしいです。|이 책은 생각보다 어려워요.|より = ~보다
+昨日より今日のほうが楽です。|きのうよりきょうのほうがらくです。|어제보다 오늘이 더 편해요.|〜のほうが = ~쪽이 더
+どちらが好きですか。|どちらがすきですか。|어느 쪽이 좋아요?|どちら = 어느 쪽
+一番好きな本はこれです。|いちばんすきなほんはこれです。|제일 좋아하는 책은 이거예요.|一番 = 가장
+私もそう思います。|わたしもそうおもいます。|저도 그렇게 생각해요.|思う = 생각하다
+行くかどうか迷っています。|いくかどうかまよっています。|갈지 말지 고민하고 있어요.|〜かどうか = ~인지 아닌지
+来週行くつもりです。|らいしゅういくつもりです。|다음 주에 갈 생각이에요.|〜つもり = ~할 작정
+たぶん来ると思います。|たぶんくるとおもいます。|아마 올 거라고 생각해요.|たぶん = 아마
+時間があれば読みたいです。|じかんがあればよみたいです。|시간이 있으면 읽고 싶어요.|〜ば = ~하면
+雨が降ったら家で読みます。|あめがふったらいえでよみます。|비가 오면 집에서 읽어요.|〜たら = ~하면
+音楽を聞きながら料理します。|おんがくをききながらりょうりします。|음악을 들으면서 요리해요.|料理する = 요리하다
+母に褒められました。|ははにほめられました。|엄마에게 칭찬받았어요.|〜られる = ~받다(수동형)
+今日も一日お疲れ様でした。|きょうもいちにちおつかれさまでした。|오늘도 하루 수고하셨어요.|하루를 마치는 인사
+自分を大切にしてください。|じぶんをたいせつにしてください。|자신을 소중히 여기세요.|大切にする = 소중히 하다
+明日も会いましょう。|あしたもあいましょう。|내일도 만나요.|明日 = 내일
+`.trim().split('\n').map(l => l.split('|'));
+
+const START = '2027-01-01';
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const toDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const shift = (k, n) => { const d = toDate(k); d.setDate(d.getDate() + n); return key(d); };
+const today = () => { const t = key(new Date()); return t < START ? START : t; };
+const dayNo = k => Math.round((toDate(k) - toDate(START)) / 864e5) + 1;
+// 복습 회차에서는 새해 인사처럼 날짜에 묶인 문장을 뺀다
+const REVIEW = JP.filter(j => !/明けまして|今年も|一月も/.test(j[0]));
+const jpOf = k => { const i = dayNo(k) - 1 - JP.length; return i < 0 ? JP[i + JP.length] : REVIEW[i % REVIEW.length]; };
+const roundOf = k => { const i = dayNo(k) - 1 - JP.length; return i < 0 ? 0 : Math.floor(i / REVIEW.length) + 1; };
+const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+let days = {}, cur = today(), lastToday = cur, month = cur.slice(0, 7), db, showMeaning = false, busy = false, toastTimer;
+
+function toast(msg) {
+  $('toast').textContent = msg; $('toast').classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('on'), 2600);
+}
+
+/* 저장: days = 기록 + 작은 표지, photos = 큰 표지 */
+function openDb() {
+  return new Promise((ok, no) => {
+    const r = indexedDB.open('one-book-a-day', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('days', { keyPath: 'date' }); r.result.createObjectStore('photos'); };
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+}
+function tx(mode, fn) {
+  return new Promise((ok, no) => {
+    if (!db) return no(new Error('no db'));
+    const t = db.transaction(['days', 'photos'], mode);
+    const r = fn(t.objectStore('days'), t.objectStore('photos'));
+    t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error);
+  });
+}
+const saveFail = () => toast('저장하지 못했어요. 시크릿 모드이거나 저장 공간이 부족할 수 있어요.');
+async function update(k, patch, photo) {
+  const next = { date: k, ...days[k], ...patch };
+  const before = days[k];
+  days[k] = next;
+  try {
+    await tx('readwrite', (d, p) => { d.put(next); if (photo) p.put(photo, k); if (photo === null) p.delete(k); });
+    return true;
+  } catch (e) {
+    // 사진·체크는 되돌리고, 쓰던 글은 화면에 그대로 둔다
+    if (photo !== undefined || 'jp' in patch) days[k] = before;
+    saveFail(); return false;
+  }
+}
+
+function resize(img, max, q) {
+  const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', q);
+}
+async function addPhoto(input) {
+  const file = input.files[0], k = cur; input.value = '';
+  if (!file || busy) return;
+  busy = true;
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const ok = await update(k, { thumb: resize(img, 320, .78) }, resize(img, 1000, .82));
+    if (ok) {
+      if (cur === k) renderDay(true);
+      toast('오늘의 책을 꽂았어요'.replace('오늘', k === today() ? '오늘' : '그날'));
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    }
+  } catch (e) { toast('이 사진은 열 수 없어요. 다른 사진으로 해보세요.'); }
+  finally { URL.revokeObjectURL(url); busy = false; }
+}
+
+function renderDay(hit) {
+  const k = cur, r = days[k] || {}, d = toDate(k), isToday = k === today();
+  $('dayNo').textContent = `${isToday ? '나를 위한 하루' : '지난 하루'} · ${dayNo(k)}일째`;
+  $('dayTitle').textContent = d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' });
+  $('prevDay').disabled = k <= START; $('nextDay').disabled = k >= today();
+  const c = $('cover'); c.replaceChildren(); c.classList.toggle('empty', !r.thumb);
+  if (r.thumb) {
+    const img = mk('img'); img.src = r.thumb; img.alt = r.title ? `${r.title} 표지` : '책 표지'; c.append(img);
+    const s = mk('span', 'stamp' + (hit ? ' hit' : ''), '読'); s.setAttribute('aria-hidden', 'true'); c.append(s);
+    tx('readonly', (_, p) => p.get(k)).then(full => { if (full && img.isConnected) img.src = full; }).catch(() => {});
+  } else c.append(mk('p', '', isToday ? '오늘 읽은 책은?' : '이날 읽은 책은?'));
+  $('shoot').textContent = r.thumb ? '다시 찍기' : '표지 찍기';
+  $('removePhoto').hidden = !r.thumb;
+  for (const f of ['title', 'quote', 'note', 'myjp']) if (document.activeElement !== $(f)) $(f).value = r[f] || '';
+  if (r.title || r.quote || r.note) $('more').open = true;
+  renderJp();
+}
+function renderJp() {
+  const r = days[cur] || {}, j = jpOf(cur), round = roundOf(cur);
+  $('jpRound').textContent = round > 0 ? `${round}번째 복습` : '';
+  $('jpLine').textContent = j[0]; $('jpKana').textContent = j[1];
+  const m = $('meaning'); m.replaceChildren();
+  if (showMeaning || r.jp) m.append(mk('b', '', j[2]), mk('small', '', j[3])); else m.append(mk('small', '', '뜻을 떠올린 다음 눌러서 확인하기'));
+  $('jpDone').textContent = r.jp ? '외웠어요 ✓' : '외웠어요';
+  $('jpDone').classList.toggle('main', !!r.jp); $('jpDone').setAttribute('aria-pressed', !!r.jp);
+  const all = Object.values(days);
+  $('tally').textContent = `지금까지 책 ${all.filter(x => x.thumb).length}권, 일본어 ${all.filter(x => x.jp).length}문장`;
+}
+function go(k) { document.activeElement.blur(); cur = k; showMeaning = false; $('more').open = false; renderDay(); }
+
+function renderCal() {
+  const [y, m] = month.split('-').map(Number), n = new Date(y, m, 0).getDate(), t = today();
+  $('calTitle').textContent = `${y}년 ${m}월`;
+  const g = $('grid'); g.replaceChildren(); let books = 0;
+  for (let i = new Date(y, m - 1, 1).getDay(); i > 0; i--) g.append(mk('span'));
+  for (let d = 1; d <= n; d++) {
+    const k = `${month}-${pad(d)}`, r = days[k] || {}, b = mk('button', 'cell');
+    if (r.thumb) { books++; b.classList.add('has'); const i = mk('img'); i.src = r.thumb; i.alt = ''; b.append(i); }
+    b.append(mk('span', '', d));
+    if (r.jp) b.append(mk('i', 'stamp', '日'));
+    b.classList.toggle('today', k === t); b.disabled = k > t || k < START;
+    b.setAttribute('aria-label', `${m}월 ${d}일${r.thumb ? ', 책 기록 있음' : ''}${r.jp ? ', 일본어 완료' : ''}`);
+    b.onclick = () => { go(k); view('day'); };
+    g.append(b);
+  }
+  $('calCount').textContent = `${n}일 중 ${books}권`;
+  $('prevMon').disabled = month <= START.slice(0, 7); $('nextMon').disabled = month >= t.slice(0, 7);
+}
+function renderShelf() {
+  const list = Object.values(days).filter(r => r.thumb).sort((a, b) => b.date.localeCompare(a.date));
+  $('shelfCount').textContent = `모두 ${list.length}권`; $('shelfNone').hidden = list.length > 0;
+  $('shelf').replaceChildren(...list.map(r => {
+    const b = mk('button', 'book'), i = mk('img'), d = toDate(r.date);
+    i.src = r.thumb; i.alt = r.title ? '' : '책 표지'; i.loading = 'lazy'; b.append(i);
+    if (r.title) b.append(r.title);
+    b.append(mk('small', '', `${d.getMonth() + 1}월 ${d.getDate()}일`));
+    b.onclick = () => { go(r.date); view('day'); };
+    return b;
+  }));
+}
+function renderJpList() {
+  const list = Object.values(days).filter(r => r.jp || r.myjp).sort((a, b) => b.date.localeCompare(a.date));
+  $('jpCount').textContent = `모두 ${list.filter(r => r.jp).length}문장`; $('jpNone').hidden = list.length > 0;
+  $('jpList').replaceChildren(...list.map(r => {
+    const li = mk('li'), box = mk('div'), j = jpOf(r.date), d = toDate(r.date);
+    if (r.jp) { const p = mk('p', 'j', j[0]); p.lang = 'ja'; box.append(p, mk('p', 's', j[1]), mk('p', '', j[2])); }
+    if (r.myjp) box.append(mk('p', '', `내 메모: ${r.myjp}`));
+    box.append(mk('p', 's', `${d.getMonth() + 1}월 ${d.getDate()}일`)); li.append(box);
+    if (r.jp) { const s = mk('button', 'say', '♪'); s.setAttribute('aria-label', '발음 듣기'); s.onclick = () => speak(j[0]); li.append(s); }
+    return li;
+  }));
+}
+function view(v) {
+  for (const s of ['day', 'cal', 'shelfView', 'jpView']) $(s).hidden = s !== v;
+  document.querySelectorAll('nav button').forEach(b => b.dataset.view === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  ({ day: renderDay, cal: renderCal, shelfView: renderShelf, jpView: renderJpList })[v]();
+  scrollTo(0, 0);
+}
+function speak(text) {
+  if (!('speechSynthesis' in window)) return toast('이 브라우저에서는 발음을 들을 수 없어요.');
+  speechSynthesis.cancel();
+  const voices = speechSynthesis.getVoices(), u = new SpeechSynthesisUtterance(text), v = voices.find(x => /^ja/i.test(x.lang));
+  if (voices.length && !v) return toast('기기에 일본어 음성이 없어요. 설정에서 일본어 음성을 추가해 주세요.');
+  u.lang = 'ja-JP'; u.rate = .85; if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { if (b.dataset.view === 'day') go(today()); if (b.dataset.view === 'cal') month = cur.slice(0, 7); view(b.dataset.view); });
+$('prevDay').onclick = () => go(shift(cur, -1));
+$('nextDay').onclick = () => go(shift(cur, 1));
+const moveMonth = n => { const [y, m] = month.split('-').map(Number); month = key(new Date(y, m - 1 + n, 1)).slice(0, 7); renderCal(); };
+$('prevMon').onclick = () => moveMonth(-1);
+$('nextMon').onclick = () => moveMonth(1);
+$('shoot').onclick = () => $('camera').click();
+$('pick').onclick = () => $('album').click();
+$('camera').onchange = $('album').onchange = e => addPhoto(e.target);
+$('removePhoto').onclick = async () => { if (confirm('이날의 표지 사진을 지울까요? 적어둔 글은 남아요.') && await update(cur, { thumb: '' }, null)) renderDay(); };
+for (const f of ['title', 'quote', 'note', 'myjp']) $(f).oninput = e => update(cur, { [f]: e.target.value });
+$('meaning').onclick = () => { showMeaning = true; renderJp(); };
+$('jpDone').onclick = async () => { const on = !(days[cur] || {}).jp; if (on) showMeaning = true; await update(cur, { jp: on }); renderJp(); };
+$('say').onclick = () => speak(jpOf(cur)[0]);
+
+$('export').onclick = async () => {
+  try {
+    const photos = {};
+    await tx('readonly', (_, p) => { p.openCursor().onsuccess = e => { const c = e.target.result; if (c) { photos[c.key] = c.value; c.continue(); } }; });
+    const a = mk('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'one-book-a-day', days: Object.values(days), photos })], { type: 'application/json' }));
+    a.download = `나를위한하루_${key(new Date())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  } catch (e) { toast('백업 파일을 만들지 못했어요.'); }
+};
+$('import').onclick = () => $('importFile').click();
+$('importFile').onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  let list, photos;
+  const isImg = s => typeof s === 'string' && s.startsWith('data:image/jpeg;base64,');
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.app !== 'one-book-a-day') throw 0;
+    list = data.days.filter(r => r && /^\d{4}-\d\d-\d\d$/.test(r.date) && key(toDate(r.date)) === r.date).map(r => {
+      const o = { date: r.date, jp: !!r.jp, thumb: isImg(r.thumb) ? r.thumb : '' };
+      for (const f of ['title', 'quote', 'note', 'myjp']) o[f] = typeof r[f] === 'string' ? r[f] : '';
+      return o;
+    });
+    photos = data.photos || {};
+  } catch (err) { return toast('이 앱의 백업 파일이 아니에요.'); }
+  if (!confirm(`${list.length}일치 기록을 불러올까요? 같은 날짜의 기록은 백업 내용으로 바뀌어요.`)) return;
+  try {
+    await tx('readwrite', (d, p) => list.forEach(r => { d.put(r); isImg(photos[r.date]) && r.thumb ? p.put(photos[r.date], r.date) : p.delete(r.date); }));
+    list.forEach(r => days[r.date] = r); renderShelf(); toast('기록을 불러왔어요');
+  } catch (err) { saveFail(); }
+};
+
+// 자정이 지나 다시 열면 새 날짜로
+document.addEventListener('visibilitychange', () => {
+  const t = today();
+  if (document.hidden || t === lastToday) return;
+  const was = lastToday; lastToday = t;
+  if (cur === was) go(t); else renderDay();
+  if (!$('cal').hidden) renderCal();
+});
+
+(async () => {
+  renderDay();
+  try { db = await openDb(); (await tx('readonly', d => d.getAll())).forEach(r => days[r.date] = r); }
+  catch (e) { saveFail(); }
+  renderDay();
+})();
+</script>
+</body>
+</html>
